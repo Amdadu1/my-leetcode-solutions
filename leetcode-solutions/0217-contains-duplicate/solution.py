@@ -4,7 +4,5 @@ class Solution(object):
         :type nums: List[int]
         :rtype: bool
         """
-        visited = set(nums)
-        return len(visited) < len(nums)
-
-        
+        dup_set = set(nums)
+        return len(dup_set) < len(nums) 
