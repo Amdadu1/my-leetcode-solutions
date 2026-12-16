@@ -1,14 +1,13 @@
-class Solution(object):
-    def isAnagram(self, s, t):
-        """
-        :type s: str
-        :type t: str
-        :rtype: bool
-        """
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
         if len(s) != len(t):
             return False
-        sMap, tMap = {}, {}
-        for i in range(len(s)):
-            sMap[s[i]] = sMap.get(s[i], 0) + 1
-            tMap[t[i]] = tMap.get(t[i], 0) + 1
-        return sMap == tMap
+        check_map ={}
+        for char in s:
+            check_map[char] = check_map.get(char, 0) + 1
+        for char in t:
+            value = check_map.get(char, 0)
+            if value == 0:
+                return False
+            check_map[char] -= 1
+        return True
