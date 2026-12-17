@@ -1,11 +1,10 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hashMap={}
-        for i in range(len(nums)):
-            hashMap[nums[i]] = i
-        print(hashMap)
-        for i in range(len(nums)):
-            result = target - nums[i]
-            if result in hashMap and hashMap[result] != i:
-                return [i, hashMap[result]]
-
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        index_map = {}
+        for idx, val in enumerate(nums):
+            index_map[val] = idx
+        for idx, val in enumerate(nums):
+            compliment = target - nums[idx]
+            if compliment in index_map and index_map[compliment] != idx:
+                return [idx, index_map[compliment]]
+        
