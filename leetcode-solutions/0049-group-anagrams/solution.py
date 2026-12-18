@@ -1,10 +1,10 @@
 class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        myMap = defaultdict(list)
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        result = defaultdict(list)
+
         for s in strs:
             count = [0] * 26
             for c in s:
                 count[ord(c) - ord("a")] += 1
-            myMap[tuple(count)].append(s)
-        return list(myMap.values())
-
+            result[tuple(count)].append(s)
+        return list(result.values())
